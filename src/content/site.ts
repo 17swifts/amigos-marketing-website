@@ -199,7 +199,6 @@ export const site = {
   },
 
   gallery: {
-    eyebrow: "Gallery",
     title: "Gallery",
     underConstructionTitle: "Under Construction",
     body: "We are putting together a collection of moments from our programs. Check back soon!",
