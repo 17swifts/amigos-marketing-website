@@ -45,15 +45,7 @@ function avatarSvg(name, idx) {
 `;
 }
 
-const team = [
-  "afra",
-  "adile",
-  "sofia",
-  "daniela",
-  "nancy",
-  "afia",
-  "ellen",
-];
+const team = ["afra", "adile", "sofia", "daniela", "nancy", "afia", "ellen"];
 
 const foundingStorySvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
   <defs>
@@ -90,7 +82,7 @@ async function main() {
     console.log("wrote", file);
   }
 
-  const founding = join(ROOT, "public/images/founding-story.svg");
+  const founding = join(ROOT, "public/images/founding-story.png");
   await writeFile(founding, foundingStorySvg);
   console.log("wrote", founding);
 }

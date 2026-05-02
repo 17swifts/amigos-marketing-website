@@ -114,7 +114,7 @@ If the message doesn't arrive within a couple of minutes:
 - In DirectAdmin, open _Email Manager_ and confirm `amigos@timetohelp.nl`
   exists and forwards correctly. (If it's a forward, the host needs to be
   able to send out as `no-reply@amigoseducation.nl`.)
-- Edit `public/contact.php` and change `$TO_EMAIL` to a personal address as a
+- Edit `server/contact.php` and change `$TO_EMAIL` to a personal address as a
   test. Re-build and re-upload.
 
 If `mail()` is unreliable on your host, the next step is to install

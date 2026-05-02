@@ -16,6 +16,12 @@ npm run dev
 
 Then open <http://localhost:4321>.
 
+> **Contact form in dev**: the production form posts to `/contact.php`, which
+> needs the PHP runtime on the host. Locally, a small Vite plugin
+> (`scripts/dev-contact-plugin.mjs`) simulates it: form submissions are
+> validated, logged to your terminal, and you'll see the success banner.
+> Real email delivery only happens on the production host.
+
 ## Common tasks
 
 | Task                          | Where to go                                                   |
@@ -25,7 +31,7 @@ Then open <http://localhost:4321>.
 | Tweak colors or fonts         | [`tailwind.config.mjs`](tailwind.config.mjs)                  |
 | Adjust a section's layout     | the matching `*.astro` file in `src/components/`              |
 | Edit the contact form fields  | [`src/components/ContactForm.astro`](src/components/ContactForm.astro) and the `contact.form` block in `site.ts` |
-| Change where contact email goes | `$TO_EMAIL` near the top of [`public/contact.php`](public/contact.php) |
+| Change where contact email goes | `$TO_EMAIL` near the top of [`server/contact.php`](server/contact.php) |
 | Deploy to amigoseducation.nl  | see [`DEPLOY.md`](DEPLOY.md)                                  |
 
 ## Project structure
@@ -34,10 +40,11 @@ Then open <http://localhost:4321>.
 .
 ├── public/                # Files copied as-is into the built site
 │   ├── images/            # Logo, team photos, founding-story photo
-│   ├── contact.php        # PHP mail handler for the form
 │   ├── .htaccess          # Apache config (gzip, caching, headers)
 │   ├── favicon.svg
 │   └── robots.txt
+├── server/
+│   └── contact.php        # PHP mail handler — copied into dist/ post-build
 ├── src/
 │   ├── content/site.ts    # ← All editable text (start here)
 │   ├── layouts/           # Page shell (head, nav, footer)
@@ -45,7 +52,9 @@ Then open <http://localhost:4321>.
 │   ├── pages/             # Routes: /, /contact/, /gallery/, /404
 │   └── styles/global.css  # Tailwind base, components, utilities
 ├── scripts/
-│   └── generate-placeholders.mjs   # Re-create placeholder images
+│   ├── generate-placeholders.mjs   # Re-create placeholder images
+│   ├── copy-server-files.mjs       # Postbuild: copy server/* into dist/
+│   └── dev-contact-plugin.mjs      # Vite plugin: simulate contact.php in dev
 ├── astro.config.mjs
 ├── tailwind.config.mjs
 ├── tsconfig.json

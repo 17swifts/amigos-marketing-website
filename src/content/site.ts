@@ -43,7 +43,7 @@ export const site = {
     eyebrow: "About us",
     title: "About us",
     paragraphs: [
-      "Amigos is an online learning initiative connecting 10–12-year-old students from Uganda and the Netherlands. Through regular interactive activities aligned with both countries' curricula, we help children explore global topics, break stereotypes early, and build lifelong friendships across continents.",
+      "Amigos is an online learning initiative connecting 10-12-year-old students from Uganda and the Netherlands. Through regular interactive activities aligned with both countries' curricula, we help children explore global topics, break stereotypes early, and build lifelong friendships across continents.",
       "Our goal is to bridge the geographical and cultural gaps, encouraging dialogue, and promoting a sense of global community and fostering a cross-cultural understanding and friendship among kids in schools from Uganda and the Netherlands through an online platform.",
     ],
     foundingStory: {
@@ -60,7 +60,7 @@ export const site = {
           text: "During my 2023 trip to Tanzania, I saw firsthand the need for more sustainable support for orphanages and opportunities to teach younger generations about diversity and inclusion. I envisioned a project that not only provides ongoing resources but also educates children about different cultures, fostering empathy and global awareness. The Amigos Project aims to bridge gaps between African and European countries, helping students develop inclusive mindsets from an early age.",
         },
       ],
-      image: "/images/founding-story.svg",
+      image: "/images/founding-story.png",
       imageAlt: "Children embracing during a visit in Africa",
     },
   },
