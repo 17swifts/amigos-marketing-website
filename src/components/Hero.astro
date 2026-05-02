@@ -1,0 +1,82 @@
+---
+import { site } from "~/content/site";
+import Blob from "~/components/Blob.astro";
+---
+
+<section class="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28">
+  <Blob
+    shape="a"
+    color="coral"
+    opacity={0.55}
+    className="-left-24 top-8 h-[22rem] w-[22rem] sm:-left-16 sm:h-[26rem] sm:w-[26rem]"
+  />
+  <Blob
+    shape="b"
+    color="purple"
+    opacity={0.45}
+    rotate={-15}
+    className="left-32 -top-8 h-[20rem] w-[20rem] sm:left-48 sm:h-[24rem] sm:w-[24rem]"
+  />
+  <Blob
+    shape="c"
+    color="purpleSoft"
+    opacity={0.55}
+    className="-right-16 -top-10 h-[18rem] w-[18rem] sm:right-0 sm:h-[20rem] sm:w-[20rem]"
+  />
+  <Blob
+    shape="d"
+    color="purple"
+    opacity={0.45}
+    className="right-10 top-44 h-[14rem] w-[14rem] sm:right-32 sm:top-56 sm:h-[16rem] sm:w-[16rem]"
+  />
+  <Blob
+    shape="a"
+    color="blue"
+    opacity={0.45}
+    rotate={20}
+    className="right-40 top-72 hidden h-[14rem] w-[14rem] sm:block"
+  />
+
+  <div class="section-shell relative z-10">
+    <div
+      class="grid items-center gap-12 pt-6 sm:pt-12 lg:grid-cols-[1.1fr_0.9fr]"
+    >
+      <div class="order-2 lg:order-1">
+        <h1
+          class="text-balance text-5xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+        >
+          {site.hero.headline[0]}<br />{site.hero.headline[1]}
+        </h1>
+        <p
+          class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink/75 sm:text-lg"
+        >
+          A youth-led initiative connecting students from Uganda and the
+          Netherlands — building empathy, friendship, and global citizenship.
+        </p>
+        <div class="mt-10">
+          <a href={site.hero.ctaHref} class="btn-primary">
+            {site.hero.ctaLabel}
+          </a>
+        </div>
+      </div>
+
+      <div class="order-1 flex justify-center lg:order-2 lg:justify-end">
+        <div class="relative">
+          <Blob
+            shape="b"
+            color="purpleSoft"
+            opacity={0.5}
+            className="-inset-8 h-[120%] w-[120%]"
+          />
+          <img
+            src={site.brand.logo}
+            alt={`${site.brand.fullName} logo`}
+            class="relative z-10 h-44 w-auto sm:h-56 lg:h-72"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

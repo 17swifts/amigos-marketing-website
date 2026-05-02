@@ -1,0 +1,46 @@
+---
+import { site } from "~/content/site";
+---
+
+<footer class="relative mt-24 border-t border-purple-soft/40 bg-cream">
+  <div
+    class="section-shell flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between"
+  >
+    <div class="flex items-center gap-3">
+      <img
+        src={site.brand.logo}
+        alt=""
+        class="h-9 w-auto"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="text-sm text-ink/70">
+        <p class="font-bold text-ink">{site.brand.fullName}</p>
+        <p>{site.footer.note}</p>
+      </div>
+    </div>
+
+    <ul
+      class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-ink/80"
+    >
+      {
+        site.contact.direct.channels.map((channel) => (
+          <li>
+            <a
+              href={channel.href}
+              class="hover:text-purple-deep transition-colors"
+              target={channel.kind === "email" ? undefined : "_blank"}
+              rel={
+                channel.kind === "email" ? undefined : "noopener noreferrer"
+              }
+            >
+              {channel.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="text-xs text-ink/60">{site.footer.copyright}</p>
+  </div>
+</footer>

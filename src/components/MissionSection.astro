@@ -1,0 +1,62 @@
+---
+import { site } from "~/content/site";
+import Blob from "~/components/Blob.astro";
+
+const { mission } = site;
+---
+
+<section
+  id="our-mission"
+  class="relative overflow-hidden py-20 sm:py-28 scroll-mt-24"
+  aria-labelledby="mission-heading"
+>
+  <Blob
+    shape="a"
+    color="coral"
+    opacity={0.55}
+    className="-left-24 top-2 h-[24rem] w-[24rem]"
+  />
+  <Blob
+    shape="b"
+    color="purple"
+    opacity={0.45}
+    rotate={-10}
+    className="left-32 -top-6 h-[22rem] w-[22rem]"
+  />
+  <Blob
+    shape="c"
+    color="purpleSoft"
+    opacity={0.55}
+    className="-right-12 bottom-10 h-[18rem] w-[18rem]"
+  />
+  <Blob
+    shape="d"
+    color="purple"
+    opacity={0.45}
+    className="-right-4 bottom-32 h-[18rem] w-[18rem]"
+  />
+
+  <div class="section-shell relative z-10">
+    <div class="mx-auto max-w-2xl text-center">
+      <p
+        class="text-sm font-extrabold uppercase tracking-[0.2em] text-purple-deep"
+      >
+        {mission.eyebrow}
+      </p>
+      <h2
+        id="mission-heading"
+        class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl"
+      >
+        {mission.title}
+      </h2>
+      <div class="mt-8 space-y-6 prose-ink text-base sm:text-lg">
+        {mission.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="mt-10">
+        <a href={mission.ctaHref} class="btn-primary">
+          {mission.ctaLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
