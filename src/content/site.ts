@@ -179,8 +179,8 @@ export const site = {
         {
           kind: "linkedin",
           label: "LinkedIn",
-          value: "in/amigos-project",
-          href: "https://www.linkedin.com/in/amigos-project",
+          value: "company/amigos-project",
+          href: "https://www.linkedin.com/company/amigos-project/posts/?feedView=all",
         },
         {
           kind: "instagram",
