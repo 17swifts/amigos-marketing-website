@@ -121,12 +121,27 @@ export const site = {
       {
         name: "Afia",
         role: "Project Coordinator",
-        photo: "/images/team/afia.jpeg",
+        photo: "/images/team/afia.svg",
       },
       {
         name: "Ellen",
         role: "Project Coordinator, TikTok",
         photo: "/images/team/ellen.jpeg",
+      },
+      {
+        name: "Elif",
+        role: "Project Coordinator",
+        photo: "/images/team/elif.jpeg",
+      },
+      {
+        name: "Debo",
+        role: "Project Coordinator",
+        photo: "/images/team/debo.svg",
+      },
+      {
+        name: "Vlada",
+        role: "Project Coordinator",
+        photo: "/images/team/vlada.svg",
       },
     ],
   },
