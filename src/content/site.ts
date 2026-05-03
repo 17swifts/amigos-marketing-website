@@ -94,7 +94,7 @@ export const site = {
       {
         name: "Afra",
         role: "Founder",
-        photo: "/images/team/afra.svg",
+        photo: "/images/team/afra.jpeg",
       },
       {
         name: "Adile",
@@ -111,22 +111,22 @@ export const site = {
       {
         name: "Daniela",
         role: "Project Coordinator, Instagram",
-        photo: "/images/team/daniela.svg",
+        photo: "/images/team/daniela.jpg",
       },
       {
         name: "Nancy",
         role: "Project Coordinator",
-        photo: "/images/team/nancy.svg",
+        photo: "/images/team/nancy.jpeg",
       },
       {
         name: "Afia",
         role: "Project Coordinator",
-        photo: "/images/team/afia.svg",
+        photo: "/images/team/afia.jpeg",
       },
       {
         name: "Ellen",
         role: "Project Coordinator, TikTok",
-        photo: "/images/team/ellen.svg",
+        photo: "/images/team/ellen.jpeg",
       },
     ],
   },
@@ -206,7 +206,7 @@ export const site = {
 
   footer: {
     copyright: `© ${new Date().getFullYear()} The Amigos Project. All rights reserved.`,
-    note: "Bridging cultures, one classroom at a time.",
+    note: "One world, Many friends",
   },
 } as const;
 
