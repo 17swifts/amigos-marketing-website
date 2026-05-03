@@ -7,80 +7,119 @@ const { about } = site;
 
 <section
   id="about"
-  class="relative overflow-x-clip py-20 sm:py-28 scroll-mt-24"
+  class="section-rhythm relative overflow-x-clip scroll-mt-24"
   aria-labelledby="about-heading"
 >
   <Blob
     shape="c"
     color="purpleSoft"
-    opacity={0.5}
-    className="-right-24 -top-10 h-[20rem] w-[20rem]"
-  />
-  <Blob
-    shape="a"
-    color="purple"
-    opacity={0.4}
-    rotate={20}
-    className="-right-10 top-32 h-[16rem] w-[16rem]"
+    opacity={0.45}
+    drift
+    className="-right-32 -top-10 h-[24rem] w-[24rem]"
   />
 
   <div class="section-shell relative z-10">
-    <div class="max-w-3xl">
-      <h2
-        id="about-heading"
-        class="text-4xl font-extrabold tracking-tight sm:text-5xl"
-      >
-        {about.title}
-      </h2>
-      <div class="mt-6 space-y-5 prose-ink text-base sm:text-lg">
+    <div class="grid items-start gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
+      <div class="reveal">
+        <p class="eyebrow">{about.eyebrow}</p>
+        <h2
+          id="about-heading"
+          class="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl"
+        >
+          {about.title}
+        </h2>
+      </div>
+      <div class="reveal-stagger max-w-prose space-y-5 prose-ink text-base sm:text-lg">
         {about.paragraphs.map((p) => <p>{p}</p>)}
+        <p>
+          <a
+            href="#founding-story"
+            class="inline-flex items-center gap-2 font-bold text-purple-deep hover:text-purple-ink"
+          >
+            Read our founding story
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </a>
+        </p>
       </div>
     </div>
 
-    <div class="relative mt-20 lg:mt-28">
-      <div class="max-w-3xl">
-        <h3 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+    <div
+      id="founding-story"
+      class="relative mt-24 scroll-mt-24 lg:mt-32"
+    >
+      <div class="max-w-3xl reveal">
+        <p class="eyebrow">Founding story</p>
+        <h3 class="mt-5 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
           {about.foundingStory.title}
         </h3>
-        <p class="mt-5 prose-ink text-base sm:text-lg">
+        <p class="mt-5 max-w-prose prose-ink text-base sm:text-lg">
           {about.foundingStory.intro}
         </p>
       </div>
 
       <div
-        class="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14"
+        class="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16"
       >
-        <div class="relative">
+        <div class="relative reveal">
           <Blob
             shape="b"
             color="coral"
-            opacity={0.5}
+            opacity={0.45}
+            drift
             className="-left-10 -top-6 h-[18rem] w-[18rem]"
-          />
-          <Blob
-            shape="d"
-            color="purple"
-            opacity={0.4}
-            className="-right-6 bottom-0 h-[14rem] w-[14rem]"
           />
           <img
             src={about.foundingStory.image}
             alt={about.foundingStory.imageAlt}
-            class="relative z-10 w-full rounded-[2rem] object-cover shadow-soft lg:sticky lg:top-24"
+            class="relative z-10 w-full rounded-[2rem] object-cover shadow-soft lg:sticky lg:top-28"
             loading="lazy"
             decoding="async"
           />
         </div>
 
-        <div class="space-y-8">
+        <div class="reveal-stagger space-y-6 lg:space-y-8">
           {
             about.foundingStory.stories.map((story) => (
-              <div class="rounded-3xl bg-white/70 p-6 shadow-soft backdrop-blur sm:p-8">
-                <h4 class="text-xl font-extrabold text-purple-deep">
-                  {story.name}
-                </h4>
-                <p class="mt-3 prose-ink text-base">{story.text}</p>
-              </div>
+              <figure class="surface-card">
+                <span
+                  class="display-quote pointer-events-none absolute -top-2 left-6 text-[5rem] leading-none text-purple-soft/80 sm:left-8 sm:text-[6rem]"
+                  aria-hidden="true"
+                >
+                  &ldquo;
+                </span>
+                <blockquote class="relative pl-6 sm:pl-8">
+                  <p class="prose-ink text-base sm:text-lg">{story.text}</p>
+                </blockquote>
+                <figcaption class="mt-5 flex items-center gap-3 pl-6 sm:pl-8">
+                  <span
+                    class="flex h-10 w-10 items-center justify-center rounded-full bg-purple-soft/70 text-base font-extrabold text-purple-ink"
+                    aria-hidden="true"
+                  >
+                    {story.name[0]}
+                  </span>
+                  <div>
+                    <p class="text-base font-extrabold text-purple-ink">
+                      {story.name}
+                    </p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ink/55">
+                      Co-founder
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
             ))
           }
         </div>

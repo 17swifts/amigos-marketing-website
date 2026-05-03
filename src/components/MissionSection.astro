@@ -7,55 +7,83 @@ const { mission } = site;
 
 <section
   id="our-mission"
-  class="relative overflow-x-clip py-20 sm:py-28 scroll-mt-24"
+  class="relative overflow-x-clip scroll-mt-24"
   aria-labelledby="mission-heading"
 >
-  <Blob
-    shape="a"
-    color="coral"
-    opacity={0.55}
-    className="-left-24 top-2 h-[24rem] w-[24rem]"
-  />
-  <Blob
-    shape="b"
-    color="purple"
-    opacity={0.45}
-    rotate={-10}
-    className="left-32 -top-6 h-[22rem] w-[22rem]"
-  />
-  <Blob
-    shape="c"
-    color="purpleSoft"
-    opacity={0.55}
-    className="-right-12 bottom-10 h-[18rem] w-[18rem]"
-  />
-  <Blob
-    shape="d"
-    color="purple"
-    opacity={0.45}
-    className="-right-4 bottom-32 h-[18rem] w-[18rem]"
-  />
+  <div class="section-rhythm relative bg-purple-ink text-cream">
+    <Blob
+      shape="b"
+      color="purpleSoft"
+      opacity={0.18}
+      drift
+      className="-left-24 -top-12 h-[24rem] w-[24rem]"
+    />
+    <Blob
+      shape="c"
+      color="coral"
+      opacity={0.22}
+      drift
+      className="-right-16 bottom-0 h-[22rem] w-[22rem]"
+    />
 
-  <div class="section-shell relative z-10">
-    <div class="mx-auto max-w-2xl text-center">
-      <p
-        class="text-sm font-extrabold uppercase tracking-[0.2em] text-purple-deep"
-      >
-        {mission.eyebrow}
-      </p>
-      <h2
-        id="mission-heading"
-        class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl"
-      >
-        {mission.title}
-      </h2>
-      <div class="mt-8 space-y-6 prose-ink text-base sm:text-lg">
-        {mission.paragraphs.map((p) => <p>{p}</p>)}
-      </div>
-      <div class="mt-10">
-        <a href={mission.ctaHref} class="btn-primary">
-          {mission.ctaLabel}
-        </a>
+    <div class="section-shell relative z-10">
+      <div class="mx-auto max-w-3xl text-center">
+        <p
+          class="reveal eyebrow justify-center text-purple-soft [&::before]:bg-purple-soft"
+        >
+          {mission.eyebrow}
+        </p>
+        <h2
+          id="mission-heading"
+          class="reveal mt-5 text-balance text-4xl font-extrabold tracking-tight text-cream sm:text-5xl lg:text-6xl"
+        >
+          {mission.title}
+        </h2>
+
+        <figure class="reveal mt-10">
+          <span
+            class="display-quote pointer-events-none block text-[5rem] leading-none text-coral/70 sm:text-[6rem]"
+            aria-hidden="true"
+          >
+            &ldquo;
+          </span>
+          <blockquote class="-mt-6 sm:-mt-8">
+            <p
+              class="font-display text-2xl font-medium leading-snug text-cream/95 sm:text-3xl lg:text-[2.25rem]"
+            >
+              One world, Many friends
+            </p>
+          </blockquote>
+        </figure>
+
+        <div
+          class="reveal-stagger mt-10 space-y-5 text-left prose-ink text-base text-cream/85 sm:text-lg"
+        >
+          {mission.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="reveal mt-12">
+          <a
+            href={mission.ctaHref}
+            class="inline-flex items-center justify-center gap-3 rounded-full bg-coral px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-ink-deep shadow-lift transition-all duration-200 hover:-translate-y-0.5 hover:bg-coral-deep hover:text-white focus-visible:ring-coral"
+          >
+            {mission.ctaLabel}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>

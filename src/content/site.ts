@@ -143,7 +143,6 @@ export const site = {
   },
 
   contact: {
-    eyebrow: "Contact us",
     title: "Contact us",
     intro:
       "Your interest and support help us grow and create meaningful intercultural learning experiences for children. Whether you are reaching out with an idea, a collaboration, or support, we would love to hear from you.",
@@ -206,7 +205,7 @@ export const site = {
 
   footer: {
     copyright: `© ${new Date().getFullYear()} The Amigos Project. All rights reserved.`,
-    note: "Bridging cultures, one classroom at a time.",
+    note: "One world, Many friends",
   },
 } as const;
 

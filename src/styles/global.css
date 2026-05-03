@@ -17,30 +17,73 @@
   h2,
   h3,
   h4 {
-    @apply font-extrabold tracking-tight text-ink;
+    @apply font-extrabold tracking-tight text-ink-deep;
   }
 
   ::selection {
     background: #c7beff;
     color: #2e2a6e;
   }
+
+  :focus-visible {
+    @apply outline-none ring-4 ring-purple-soft ring-offset-2 ring-offset-cream;
+    border-radius: 6px;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-purple px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-soft transition-all duration-200 hover:bg-purple-deep hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-soft;
+    @apply inline-flex items-center justify-center rounded-full bg-purple-deep px-7 py-3.5 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-soft transition-all duration-200 hover:bg-purple-ink hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-purple-soft;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-ink-deep/15 bg-white/70 px-7 py-3.5 text-sm font-bold uppercase tracking-[0.18em] text-ink-deep backdrop-blur transition-all duration-200 hover:border-ink-deep/30 hover:bg-white hover:-translate-y-0.5;
   }
 
   .btn-pill {
-    @apply inline-flex items-center justify-center rounded-full bg-purple-soft/70 px-4 py-2 text-sm font-bold text-ink transition-colors duration-200 hover:bg-purple-soft;
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-bold text-ink-deep transition-colors duration-200 hover:bg-purple-soft/60;
+  }
+
+  .btn-pill-active {
+    @apply bg-purple-soft/70 hover:bg-purple-soft;
   }
 
   .section-shell {
     @apply relative mx-auto w-full max-w-content px-6 sm:px-8 lg:px-12;
   }
 
+  .section-rhythm {
+    @apply py-24 sm:py-32 lg:py-40;
+  }
+
+  .section-rhythm-tight {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
   .prose-ink {
     @apply text-ink/85 leading-relaxed;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] text-purple-deep;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[2px] w-6 rounded-full bg-purple-deep;
+  }
+
+  .surface-card {
+    @apply relative rounded-3xl border border-white/60 bg-white/75 p-6 shadow-soft backdrop-blur transition-all duration-200 sm:p-8;
+  }
+
+  .surface-card:hover {
+    @apply -translate-y-0.5 shadow-lift;
+  }
+
+  .display-quote {
+    @apply font-display italic;
+    font-feature-settings: "ss01";
   }
 }
 
@@ -51,5 +94,93 @@
 
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .reveal-stagger.is-visible > *:nth-child(2) {
+    transition-delay: 80ms;
+  }
+  .reveal-stagger.is-visible > *:nth-child(3) {
+    transition-delay: 160ms;
+  }
+  .reveal-stagger.is-visible > *:nth-child(4) {
+    transition-delay: 240ms;
+  }
+  .reveal-stagger.is-visible > *:nth-child(5) {
+    transition-delay: 320ms;
+  }
+  .reveal-stagger.is-visible > *:nth-child(6) {
+    transition-delay: 400ms;
+  }
+  .reveal-stagger.is-visible > *:nth-child(7) {
+    transition-delay: 480ms;
+  }
+
+  .underline-grow {
+    position: relative;
+    display: inline-block;
+  }
+
+  .underline-grow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.22em;
+    background: theme("colors.coral.DEFAULT");
+    border-radius: 9999px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: -1;
+    opacity: 0.55;
+    animation: underline-draw 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .reveal-stagger > * {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .underline-grow::after {
+      transform: scaleX(1);
+    }
   }
 }

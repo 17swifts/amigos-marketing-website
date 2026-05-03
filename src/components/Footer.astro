@@ -1,46 +1,108 @@
 ---
 import { site } from "~/content/site";
+
+const channelIcons: Record<string, string> = {
+  email:
+    "M3 7l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z",
+  linkedin:
+    "M4 4h4v4H4zM4 10h4v10H4zM10 10h4v2h.06a4.42 4.42 0 0 1 3.97-2.18C21.94 9.82 22 12.4 22 14.91V20h-4v-4.59c0-1.09-.02-2.5-1.52-2.5s-1.76 1.19-1.76 2.42V20h-4z",
+  instagram:
+    "M16 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm-4 3.5A4.5 4.5 0 1 0 12 17.5a4.5 4.5 0 0 0 0-9zm0 2A2.5 2.5 0 1 1 9.5 13 2.5 2.5 0 0 1 12 10.5zM17.5 6a1 1 0 1 0 1 1 1 1 0 0 0-1-1z",
+  tiktok:
+    "M16 4v3.5a4.5 4.5 0 0 0 4 4.47V15a7.5 7.5 0 0 1-4-1.18V17a5 5 0 1 1-5-5h.5v3.05a2 2 0 1 0 1.5 1.95V4z",
+};
 ---
 
 <footer class="relative mt-24 border-t border-purple-soft/40 bg-cream">
   <div
-    class="section-shell flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between"
+    class="section-shell flex flex-col gap-10 py-12 md:flex-row md:items-start md:justify-between md:gap-12"
   >
-    <div class="flex items-center gap-3">
-      <img
-        src={site.brand.logo}
-        alt=""
-        class="h-9 w-auto"
-        loading="lazy"
-        decoding="async"
-      />
-      <div class="text-sm text-ink/70">
-        <p class="font-bold text-ink">{site.brand.fullName}</p>
-        <p>{site.footer.note}</p>
-      </div>
+    <div class="flex max-w-sm flex-col gap-4">
+      <a href="/" class="flex items-center gap-3" aria-label={`${site.brand.fullName} — home`}>
+        <img
+          src={site.brand.logo}
+          alt=""
+          class="h-10 w-auto"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="text-base font-extrabold text-ink-deep">
+          {site.brand.fullName}
+        </span>
+      </a>
+      <p class="text-sm leading-relaxed text-ink/70">
+        {site.footer.note}
+      </p>
     </div>
 
-    <ul
-      class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-ink/80"
-    >
-      {
-        site.contact.direct.channels.map((channel) => (
-          <li>
-            <a
-              href={channel.href}
-              class="hover:text-purple-deep transition-colors"
-              target={channel.kind === "email" ? undefined : "_blank"}
-              rel={
-                channel.kind === "email" ? undefined : "noopener noreferrer"
-              }
-            >
-              {channel.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <nav aria-label="Footer">
+      <p
+        class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-ink/55"
+      >
+        Explore
+      </p>
+      <ul class="mt-4 grid gap-2 text-sm font-bold text-ink-deep sm:grid-cols-2 sm:gap-x-10">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="transition-colors hover:text-purple-deep"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-    <p class="text-xs text-ink/60">{site.footer.copyright}</p>
+    <div>
+      <p
+        class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-ink/55"
+      >
+        Connect
+      </p>
+      <ul class="mt-4 flex flex-wrap items-center gap-2.5">
+        {
+          site.contact.direct.channels.map((channel) => (
+            <li>
+              <a
+                href={channel.href}
+                target={channel.kind === "email" ? undefined : "_blank"}
+                rel={
+                  channel.kind === "email" ? undefined : "noopener noreferrer"
+                }
+                aria-label={`${channel.label} — ${channel.value}`}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-purple-soft/60 text-purple-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-purple-soft hover:text-purple-deep"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d={channelIcons[channel.kind]} />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-ink-deep/10">
+    <div
+      class="section-shell flex flex-col items-start gap-2 py-5 text-xs text-ink/60 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>{site.footer.copyright}</p>
+      <p class="font-semibold">{site.brand.tagline}</p>
+    </div>
   </div>
 </footer>

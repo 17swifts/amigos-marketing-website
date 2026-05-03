@@ -9,13 +9,16 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="relative z-40">
+<header
+  class="sticky top-0 z-40 w-full transition-colors duration-200"
+  data-site-nav
+>
   <div
-    class="section-shell flex items-center justify-between gap-4 pt-6 sm:pt-8"
+    class="section-shell flex items-center justify-between gap-4 py-4 sm:py-5"
   >
     <a
       href="/"
-      class="flex items-center gap-2 text-ink transition-opacity hover:opacity-80"
+      class="flex items-center gap-2.5 text-ink-deep transition-opacity hover:opacity-80"
       aria-label={`${site.brand.fullName} — home`}
     >
       <img
@@ -29,28 +32,44 @@ function isActive(href: string): boolean {
     </a>
 
     <nav class="hidden md:block" aria-label="Primary">
-      <ul class="flex flex-wrap items-center gap-2 lg:gap-3">
+      <ul class="flex flex-wrap items-center gap-1 lg:gap-2">
         {
-          site.nav.map((item) => (
+          site.nav.slice(0, -2).map((item) => (
             <li>
               <a
                 href={item.href}
-                class:list={[
-                  "btn-pill",
-                  isActive(item.href) && "ring-2 ring-purple ring-offset-2 ring-offset-cream",
-                ]}
+                class:list={["btn-pill", isActive(item.href) && "btn-pill-active"]}
               >
                 {item.label}
               </a>
             </li>
           ))
         }
+        <li>
+          <a
+            href="/gallery/"
+            class:list={[
+              "btn-pill",
+              isActive("/gallery/") && "btn-pill-active",
+            ]}
+          >
+            Gallery
+          </a>
+        </li>
+        <li class="ml-2">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center rounded-full bg-purple-deep px-5 py-2.5 text-sm font-bold text-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:bg-purple-ink hover:shadow-lift"
+          >
+            Contact us
+          </a>
+        </li>
       </ul>
     </nav>
 
     <button
       type="button"
-      class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-purple-soft/70 text-ink hover:bg-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-soft"
+      class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-purple-soft/70 text-ink-deep transition-colors hover:bg-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-soft"
       aria-label="Open navigation menu"
       aria-expanded="false"
       aria-controls="mobile-nav"
@@ -74,21 +93,17 @@ function isActive(href: string): boolean {
     </button>
   </div>
 
-  <div
-    id="mobile-nav"
-    class="hidden md:hidden"
-    data-nav-panel
-  >
-    <div class="section-shell pt-4">
+  <div id="mobile-nav" class="hidden md:hidden" data-nav-panel>
+    <div class="section-shell pb-4">
       <ul
-        class="flex flex-col gap-2 rounded-3xl bg-white/70 p-4 shadow-soft backdrop-blur"
+        class="flex flex-col gap-1.5 rounded-3xl border border-white/60 bg-white/85 p-3 shadow-soft backdrop-blur"
       >
         {
           site.nav.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="block rounded-full px-5 py-3 text-base font-bold text-ink hover:bg-purple-soft/60"
+                class="block rounded-full px-5 py-3 text-base font-bold text-ink-deep transition-colors hover:bg-purple-soft/60"
               >
                 {item.label}
               </a>
@@ -100,9 +115,19 @@ function isActive(href: string): boolean {
   </div>
 </header>
 
+<style>
+  [data-site-nav].is-scrolled {
+    background: rgba(250, 244, 236, 0.85);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid rgba(46, 42, 110, 0.06);
+  }
+</style>
+
 <script>
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
   const panel = document.querySelector<HTMLElement>("[data-nav-panel]");
+  const nav = document.querySelector<HTMLElement>("[data-site-nav]");
 
   if (toggle && panel) {
     toggle.addEventListener("click", () => {
@@ -122,5 +147,13 @@ function isActive(href: string): boolean {
         toggle.setAttribute("aria-label", "Open navigation menu");
       });
     });
+  }
+
+  if (nav) {
+    const updateScrollState = () => {
+      nav.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
   }
 </script>

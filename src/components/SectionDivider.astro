@@ -1,0 +1,43 @@
+---
+/**
+ * Subtle curved divider that softens the transition between sections.
+ * Renders as an SVG arc spanning the full width of the page.
+ *
+ * `flip` mirrors vertically so the curve sits above the next section.
+ * `tone` picks the fill color, defaulting to the cream page background.
+ */
+
+type Tone = "cream" | "sand" | "white";
+
+interface Props {
+  flip?: boolean;
+  tone?: Tone;
+  className?: string;
+}
+
+const { flip = false, tone = "cream", className = "" } = Astro.props;
+
+const fillMap: Record<Tone, string> = {
+  cream: "#FAF4EC",
+  sand: "#F1E8D8",
+  white: "#FFFFFF",
+};
+---
+
+<div
+  class={`pointer-events-none relative w-full overflow-hidden leading-[0] ${className}`}
+  aria-hidden="true"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1440 80"
+    preserveAspectRatio="none"
+    class="block h-12 w-full sm:h-16 lg:h-20"
+    style={flip ? "transform: scaleY(-1);" : undefined}
+  >
+    <path
+      d="M0,40 C320,90 720,0 1080,30 C1280,46 1380,55 1440,50 L1440,80 L0,80 Z"
+      fill={fillMap[tone]}
+    ></path>
+  </svg>
+</div>

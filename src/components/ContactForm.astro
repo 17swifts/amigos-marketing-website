@@ -7,16 +7,23 @@ const { form } = site.contact;
 <form
   action="/contact.php"
   method="POST"
-  class="rounded-3xl bg-white/80 p-6 shadow-soft backdrop-blur sm:p-8"
+  class="surface-card flex flex-col gap-7 sm:p-9"
+  data-contact-form
   novalidate
 >
-  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <header class="flex flex-col gap-1">
+    <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-purple-deep">
+      Send us a message
+    </p>
+    <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+      Tell us about you
+    </h2>
+  </header>
+
+  <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label
-        for="firstName"
-        class="block text-sm font-bold text-ink"
-      >
-        First Name
+      <label for="firstName" class="block text-sm font-bold text-ink-deep">
+        First name
       </label>
       <input
         id="firstName"
@@ -24,12 +31,13 @@ const { form } = site.contact;
         type="text"
         required
         autocomplete="given-name"
-        class="mt-2 block w-full rounded-xl border-2 border-ink/30 bg-white px-4 py-3 text-base text-ink shadow-sm transition-colors focus:border-purple focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+        class="mt-2 block w-full rounded-xl border-2 border-ink-deep/15 bg-white px-4 py-3 text-base text-ink-deep placeholder-ink/40 transition-colors focus:border-purple-deep focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+        placeholder="Ada"
       />
     </div>
     <div>
-      <label for="lastName" class="block text-sm font-bold text-ink">
-        Last Name
+      <label for="lastName" class="block text-sm font-bold text-ink-deep">
+        Last name
       </label>
       <input
         id="lastName"
@@ -37,12 +45,13 @@ const { form } = site.contact;
         type="text"
         required
         autocomplete="family-name"
-        class="mt-2 block w-full rounded-xl border-2 border-ink/30 bg-white px-4 py-3 text-base text-ink shadow-sm transition-colors focus:border-purple focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+        class="mt-2 block w-full rounded-xl border-2 border-ink-deep/15 bg-white px-4 py-3 text-base text-ink-deep placeholder-ink/40 transition-colors focus:border-purple-deep focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+        placeholder="Lovelace"
       />
     </div>
-    <div>
-      <label for="email" class="block text-sm font-bold text-ink">
-        Contact Email
+    <div class="sm:col-span-2">
+      <label for="email" class="block text-sm font-bold text-ink-deep">
+        Contact email
       </label>
       <input
         id="email"
@@ -50,22 +59,25 @@ const { form } = site.contact;
         type="email"
         required
         autocomplete="email"
-        class="mt-2 block w-full rounded-xl border-2 border-ink/30 bg-white px-4 py-3 text-base text-ink shadow-sm transition-colors focus:border-purple focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+        class="mt-2 block w-full rounded-xl border-2 border-ink-deep/15 bg-white px-4 py-3 text-base text-ink-deep placeholder-ink/40 transition-colors focus:border-purple-deep focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+        placeholder="you@example.com"
       />
     </div>
   </div>
 
-  <fieldset class="mt-8">
-    <legend class="text-sm font-bold text-ink">{form.audienceLabel}</legend>
+  <fieldset>
+    <legend class="block text-sm font-bold text-ink-deep">
+      {form.audienceLabel}
+    </legend>
     <div class="mt-3 grid gap-2 sm:grid-cols-2">
       {
         form.audienceOptions.map((option) => (
-          <label class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-base text-ink hover:bg-purple-soft/30">
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm font-semibold text-ink-deep transition-colors hover:border-purple-soft/60 hover:bg-purple-soft/20">
             <input
               type="checkbox"
               name="audience[]"
               value={option}
-              class="h-5 w-5 rounded border-2 border-ink/40 text-purple focus:ring-2 focus:ring-purple-soft"
+              class="h-4 w-4 rounded border-2 border-ink-deep/30 text-purple-deep focus:ring-2 focus:ring-purple-soft"
             />
             <span>{option}</span>
           </label>
@@ -74,8 +86,8 @@ const { form } = site.contact;
     </div>
   </fieldset>
 
-  <div class="mt-8">
-    <label for="message" class="block text-sm font-bold text-ink">
+  <div>
+    <label for="message" class="block text-sm font-bold text-ink-deep">
       {form.messageLabel}
     </label>
     <textarea
@@ -83,11 +95,11 @@ const { form } = site.contact;
       name="message"
       required
       rows="6"
-      class="mt-2 block w-full rounded-2xl border-2 border-ink/30 bg-white px-4 py-3 text-base text-ink shadow-sm transition-colors focus:border-purple focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+      class="mt-2 block w-full rounded-2xl border-2 border-ink-deep/15 bg-white px-4 py-3 text-base text-ink-deep placeholder-ink/40 transition-colors focus:border-purple-deep focus:outline-none focus:ring-4 focus:ring-purple-soft/60"
+      placeholder="Tell us a bit about your idea or how you'd like to get involved…"
     ></textarea>
   </div>
 
-  <!-- Honeypot field for spam bots; hidden from real users. -->
   <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
     <label>
       Don't fill this in if you're human:
@@ -95,10 +107,32 @@ const { form } = site.contact;
     </label>
   </div>
 
-  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <p class="text-xs text-ink/60">
       We respect your privacy. Your details will only be used to respond to your enquiry.
     </p>
-    <button type="submit" class="btn-primary">{form.submitLabel}</button>
+    <button type="submit" class="btn-primary" data-submit-button>
+      <span data-submit-label>{form.submitLabel}</span>
+      <span
+        class="ml-3 hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+        data-submit-spinner
+        aria-hidden="true"
+      ></span>
+    </button>
   </div>
 </form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const button = form?.querySelector<HTMLButtonElement>("[data-submit-button]");
+  const spinner = button?.querySelector<HTMLElement>("[data-submit-spinner]");
+  const label = button?.querySelector<HTMLElement>("[data-submit-label]");
+
+  form?.addEventListener("submit", () => {
+    if (!button || !spinner || !label) return;
+    button.disabled = true;
+    button.classList.add("opacity-90");
+    spinner.classList.remove("hidden");
+    label.textContent = "Sending…";
+  });
+</script>
