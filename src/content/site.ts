@@ -99,14 +99,14 @@ export const site = {
       {
         name: "Adile",
         role: "Founder",
-        photo: "/images/team/adile.svg",
+        photo: "/images/team/adile.jpeg",
       },
     ],
     coordinators: [
       {
         name: "Sofia",
         role: "Project Coordinator, LinkedIn",
-        photo: "/images/team/sofia.svg",
+        photo: "/images/team/sofia.jpg",
       },
       {
         name: "Daniela",
@@ -121,7 +121,7 @@ export const site = {
       {
         name: "Afia",
         role: "Project Coordinator",
-        photo: "/images/team/afia.svg",
+        photo: "/images/team/afia.jpg",
       },
       {
         name: "Ellen",
@@ -136,7 +136,7 @@ export const site = {
       {
         name: "Debo",
         role: "Project Coordinator",
-        photo: "/images/team/debo.svg",
+        photo: "/images/team/debo.jpeg",
       },
       {
         name: "Vlada",
