@@ -10,33 +10,35 @@ const { team } = site;
   class="relative overflow-x-clip py-14 sm:py-20 scroll-mt-24"
   aria-labelledby="team-heading"
 >
-  <!-- Top-left: purpleSoft -->
+  <!-- Top-left: purpleSoft (always visible, smaller on mobile) -->
   <Blob
     shape="a"
     color="purpleSoft"
     opacity={0.35}
-    className="-left-20 top-10 h-[14rem] w-[14rem]"
+    className="-left-16 top-10 h-[11rem] w-[11rem] sm:h-[14rem] sm:w-[14rem]"
   />
-  <!-- Bottom-right: coral -->
+  <!-- Bottom-right: coral (desktop only) -->
   <Blob
     shape="d"
     color="coral"
     opacity={0.25}
+    hideOnMobile
     className="-right-16 bottom-10 h-[16rem] w-[16rem]"
   />
-  <!-- Top-right: blue (bridges from OurWork section) -->
+  <!-- Top-right: blue (always visible, smaller on mobile) -->
   <Blob
     shape="b"
     color="blue"
     opacity={0.45}
-    className="-right-16 top-4 h-[18rem] w-[18rem]"
+    className="-right-14 top-4 h-[14rem] w-[14rem] sm:h-[18rem] sm:w-[18rem]"
   />
-  <!-- Bottom-left: blue (bridges into Mission section) -->
+  <!-- Bottom-left: blue (desktop only) -->
   <Blob
     shape="d"
     color="blue"
     opacity={0.4}
     rotate={15}
+    hideOnMobile
     className="-left-14 bottom-4 h-[16rem] w-[16rem]"
   />
 

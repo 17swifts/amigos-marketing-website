@@ -15,6 +15,7 @@ interface Props {
   opacity?: number;
   rotate?: number;
   ariaHidden?: boolean;
+  hideOnMobile?: boolean;
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   opacity = 0.55,
   rotate = 0,
   ariaHidden = true,
+  hideOnMobile = false,
 } = Astro.props;
 
 const fillMap: Record<BlobColor, string> = {
@@ -48,7 +50,7 @@ const viewBox = "0 0 250 250";
 ---
 
 <span
-  class={`pointer-events-none absolute inline-block ${className}`}
+  class={`pointer-events-none absolute ${hideOnMobile ? "hidden sm:inline-block" : "inline-block"} ${className}`}
   aria-hidden={ariaHidden}
   style={`transform: rotate(${rotate}deg);`}
 >

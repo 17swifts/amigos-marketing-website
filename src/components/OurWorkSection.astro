@@ -7,44 +7,47 @@ const { work } = site;
 
 <section
   id="our-work"
-  class="relative overflow-x-clip py-20 sm:py-28 scroll-mt-24"
+  class="relative overflow-x-clip py-16 sm:py-28 scroll-mt-24"
   aria-labelledby="our-work-heading"
 >
-  <!-- Top-right: purpleSoft -->
+  <!-- Top-right: purpleSoft (always visible, smaller on mobile) -->
   <Blob
     shape="b"
     color="purpleSoft"
     opacity={0.5}
-    className="-right-16 top-10 h-[18rem] w-[18rem]"
+    className="-right-14 top-10 h-[14rem] w-[14rem] sm:h-[18rem] sm:w-[18rem]"
   />
-  <!-- Mid-right: purple -->
+  <!-- Mid-right: purple (desktop only) -->
   <Blob
     shape="a"
     color="purple"
     opacity={0.4}
+    hideOnMobile
     className="-right-4 top-44 h-[14rem] w-[14rem]"
   />
-  <!-- Mid-left: coral -->
+  <!-- Mid-left: coral (desktop only) -->
   <Blob
     shape="c"
     color="coral"
     opacity={0.5}
+    hideOnMobile
     className="-left-24 top-72 h-[20rem] w-[20rem]"
   />
-  <!-- Mid-left lower: purple -->
+  <!-- Mid-left lower: purple (desktop only) -->
   <Blob
     shape="d"
     color="purple"
     opacity={0.4}
     rotate={-10}
+    hideOnMobile
     className="left-2 top-80 h-[18rem] w-[18rem]"
   />
-  <!-- Bottom-right: blue (bridges into Team section) -->
+  <!-- Bottom-right: blue – bridges into Team (always visible, smaller on mobile) -->
   <Blob
     shape="c"
     color="blue"
     opacity={0.4}
-    className="-right-14 bottom-4 h-[18rem] w-[18rem]"
+    className="-right-12 bottom-4 h-[14rem] w-[14rem] sm:h-[18rem] sm:w-[18rem]"
   />
 
   <div class="section-shell relative z-10">

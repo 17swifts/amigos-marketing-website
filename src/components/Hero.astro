@@ -3,62 +3,65 @@ import { site } from "~/content/site";
 import Blob from "~/components/Blob.astro";
 ---
 
-<section class="relative overflow-x-clip pt-10 pb-20 sm:pt-16 sm:pb-28">
-  <!-- Top-left: coral -->
+<section class="relative overflow-x-clip pt-8 pb-16 sm:pt-16 sm:pb-28">
+  <!-- Top-left: coral (always visible) -->
   <Blob
     shape="a"
     color="coral"
     opacity={0.55}
-    className="-left-24 top-4 h-[22rem] w-[22rem] sm:-left-16 sm:h-[26rem] sm:w-[26rem]"
+    className="-left-20 top-4 h-[18rem] w-[18rem] sm:-left-16 sm:h-[26rem] sm:w-[26rem]"
   />
-  <!-- Top-center: purple -->
+  <!-- Top-center: purple (desktop only) -->
   <Blob
     shape="b"
     color="purple"
     opacity={0.45}
     rotate={-15}
+    hideOnMobile
     className="left-24 -top-8 h-[20rem] w-[20rem] sm:left-44 sm:h-[22rem] sm:w-[22rem]"
   />
-  <!-- Top-right: purpleSoft -->
+  <!-- Top-right: purpleSoft (always visible, smaller on mobile) -->
   <Blob
     shape="c"
     color="purpleSoft"
     opacity={0.55}
-    className="-right-16 -top-10 h-[18rem] w-[18rem] sm:right-0 sm:h-[20rem] sm:w-[20rem]"
+    className="-right-14 -top-8 h-[15rem] w-[15rem] sm:right-0 sm:h-[20rem] sm:w-[20rem]"
   />
-  <!-- Mid-left: blue -->
+  <!-- Mid-left: blue (desktop only) -->
   <Blob
     shape="a"
     color="blue"
     opacity={0.5}
     rotate={15}
+    hideOnMobile
     className="-left-16 top-56 h-[18rem] w-[18rem] sm:left-0 sm:h-[20rem] sm:w-[20rem]"
   />
-  <!-- Bottom-right: blue (bridges into About section) -->
+  <!-- Bottom-right: blue – bridges into About (desktop only) -->
   <Blob
     shape="b"
     color="blue"
     opacity={0.45}
+    hideOnMobile
     className="-right-14 bottom-2 h-[20rem] w-[20rem] sm:right-0 sm:h-[22rem] sm:w-[22rem]"
   />
 
   <div class="section-shell relative z-10">
     <div
-      class="grid items-center gap-12 pt-6 sm:pt-12 lg:grid-cols-[1.1fr_0.9fr]"
+      class="grid items-center gap-8 pt-6 sm:gap-12 sm:pt-12 lg:grid-cols-[1.1fr_0.9fr]"
     >
       <div class="order-2 lg:order-1">
         <h1
-          class="text-balance text-5xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+          class="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
         >
           {site.hero.headline[0]}<br />{site.hero.headline[1]}
         </h1>
         <p
-          class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink/75 sm:text-lg"
+          class="mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink/75 sm:mt-6 sm:text-lg"
         >
           A youth led initiative connecting students from Uganda and the
           Netherlands - building empathy, friendship, and global citizenship.
         </p>
-        <div class="mt-10">
+        <div class="mt-8 sm:mt-10">
           <a href={site.hero.ctaHref} class="btn-primary">
             {site.hero.ctaLabel}
           </a>
@@ -76,7 +79,7 @@ import Blob from "~/components/Blob.astro";
           <img
             src={site.brand.logo}
             alt={`${site.brand.fullName} logo`}
-            class="relative z-10 h-44 w-auto sm:h-56 lg:h-72"
+            class="relative z-10 h-36 w-auto sm:h-56 lg:h-72"
             loading="eager"
             decoding="async"
           />
