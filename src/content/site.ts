@@ -111,7 +111,7 @@ export const site = {
       {
         name: "Daniela",
         role: "Project Coordinator, Instagram",
-        photo: "/images/team/daniela.jpg",
+        photo: "/images/team/daniela.jpeg",
       },
       {
         name: "Nancy",
