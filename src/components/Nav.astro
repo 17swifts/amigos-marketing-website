@@ -7,12 +7,29 @@ function isActive(href: string): boolean {
   if (href.startsWith("/#")) return currentPath === "/";
   return currentPath === href || currentPath === href.replace(/\/$/, "");
 }
+
+function hasChildren(item: (typeof site.nav)[number]): item is Extract<
+  (typeof site.nav)[number],
+  { children: readonly { label: string; href: string }[] }
+> {
+  return "children" in item;
+}
+
+function isItemActive(item: (typeof site.nav)[number]): boolean {
+  if (isActive(item.href)) return true;
+
+  return hasChildren(item)
+    ? item.children.some(
+        (child) =>
+          isActive(child.href) ||
+          currentPath.startsWith(child.href.replace(/\/$/, "") + "/"),
+      )
+    : false;
+}
 ---
 
 <header class="relative z-40">
-  <div
-    class="section-shell flex items-center justify-between gap-4 pt-6 sm:pt-8"
-  >
+  <div class="section-shell flex items-center justify-between gap-4 pt-6 sm:pt-8">
     <a
       href="/"
       class="flex items-center gap-2 text-ink transition-opacity hover:opacity-80"
@@ -28,29 +45,68 @@ function isActive(href: string): boolean {
       <span class="sr-only">{site.brand.name}</span>
     </a>
 
+    <!-- Desktop navigation -->
     <nav class="hidden md:block" aria-label="Primary">
       <ul class="flex flex-wrap items-center gap-2 lg:gap-3">
         {
           site.nav.map((item) => (
-            <li>
+            <li class="group relative">
               <a
                 href={item.href}
                 class:list={[
-                  "btn-pill",
-                  isActive(item.href) && "ring-2 ring-purple ring-offset-2 ring-offset-cream",
+                  "btn-pill flex items-center gap-1.5",
+                  isItemActive(item) &&
+                    "ring-2 ring-purple ring-offset-2 ring-offset-cream",
                 ]}
               >
                 {item.label}
+
+                {hasChildren(item) && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-4 w-4 transition-transform duration-200 group-hover:rotate-180"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                )}
               </a>
+
+              {hasChildren(item) && (
+                <div
+                  class="invisible absolute left-1/2 top-full z-50 min-w-[220px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                >
+                  <div class="overflow-hidden rounded-2xl border border-purple-soft/50 bg-white shadow-soft">
+                    {item.children.map((child) => (
+                      <a
+                        href={child.href}
+                        class:list={[
+                          "block border-b border-ink/10 px-6 py-4 text-base font-bold text-ink transition-colors last:border-b-0 hover:bg-purple-soft/40 hover:text-purple-deep",
+                          isActive(child.href) && "bg-purple-soft/40 text-purple-deep",
+                        ]}
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </li>
           ))
         }
       </ul>
     </nav>
 
+    <!-- Mobile menu button -->
     <button
       type="button"
-      class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-purple-soft/70 text-ink hover:bg-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-soft"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-purple-soft/70 text-ink hover:bg-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-soft md:hidden"
       aria-label="Open navigation menu"
       aria-expanded="false"
       aria-controls="mobile-nav"
@@ -74,24 +130,41 @@ function isActive(href: string): boolean {
     </button>
   </div>
 
-  <div
-    id="mobile-nav"
-    class="hidden md:hidden"
-    data-nav-panel
-  >
+  <!-- Mobile navigation -->
+  <div id="mobile-nav" class="hidden md:hidden" data-nav-panel>
     <div class="section-shell pt-4">
-      <ul
-        class="flex flex-col gap-2 rounded-3xl bg-white/70 p-4 shadow-soft backdrop-blur"
-      >
+      <ul class="flex flex-col gap-2 rounded-3xl bg-white/90 p-4 shadow-soft backdrop-blur">
         {
           site.nav.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="block rounded-full px-5 py-3 text-base font-bold text-ink hover:bg-purple-soft/60"
+                class:list={[
+                  "block rounded-full px-5 py-3 text-base font-bold text-ink hover:bg-purple-soft/60",
+                  isItemActive(item) && "bg-purple-soft/50 text-purple-deep",
+                ]}
               >
                 {item.label}
               </a>
+
+              {hasChildren(item) && (
+                <ul class="ml-5 mt-1 space-y-1 border-l-2 border-purple-soft pl-3">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class:list={[
+                          "block rounded-full px-4 py-2 text-sm font-bold text-ink/70 hover:bg-purple-soft/40 hover:text-purple-deep",
+                          isActive(child.href) &&
+                            "bg-purple-soft/40 text-purple-deep",
+                        ]}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -107,6 +180,7 @@ function isActive(href: string): boolean {
   if (toggle && panel) {
     toggle.addEventListener("click", () => {
       const isOpen = !panel.classList.contains("hidden");
+
       panel.classList.toggle("hidden", isOpen);
       toggle.setAttribute("aria-expanded", String(!isOpen));
       toggle.setAttribute(

@@ -1,0 +1,128 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Blob from "~/components/Blob.astro";
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { collection: "festival-of-education" },
+      props: {
+        title: "Festival of Education",
+        description: "Moments from the Netherlands Festival of Education.",
+        images: [
+          "/images/festival-of-education/festival1.jpeg",
+          "/images/festival-of-education/festival2.jpeg",
+          "/images/festival-of-education/festival3.jpeg",
+          "/images/festival-of-education/festival4.jpeg",
+          "/images/festival-of-education/festival5.jpeg",
+          "/images/festival-of-education/festival6.jpeg",
+          "/images/festival-of-education/festival7.jpeg",
+          "/images/festival-of-education/festival8.jpeg",
+          "/images/festival-of-education/festival9.jpeg",
+          "/images/festival-of-education/festival10.jpeg",
+        ],
+      },
+    },
+    {
+      params: { collection: "meetings" },
+      props: {
+        title: "Meetings",
+        description: "Moments from Amigos Project meetings and team sessions.",
+        images: [
+          "/images/meetings/meetings1.jpeg",
+          "/images/meetings/meetings2.jpeg",
+          "/images/meetings/meetings3.jpeg",
+          "/images/meetings/meetings4.jpeg",
+          "/images/meetings/meetings5.jpeg",
+          "/images/meetings/meetings6.jpeg",
+          "/images/meetings/meetings7.jpeg",
+          "/images/meetings/meetings8.jpeg",
+          "/images/meetings/meetings9.jpeg",
+          "/images/meetings/meetings10.jpeg",
+          "/images/meetings/meetings11.jpeg",
+          "/images/meetings/meetings12.jpeg",
+          "/images/meetings/meetings13.jpeg",
+          "/images/meetings/meetings14.jpeg",
+          "/images/meetings/meetings15.jpeg",
+          "/images/meetings/meetings16.jpeg",
+          "/images/meetings/meetings17.jpeg",
+        ],
+      },
+    },
+  ];
+}
+
+const { title, description, images } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="relative overflow-x-clip py-16 sm:py-24">
+    <Blob
+      shape="a"
+      color="purpleSoft"
+      opacity={0.4}
+      className="-right-16 -top-10 h-[18rem] w-[18rem]"
+    />
+
+    <Blob
+      shape="d"
+      color="coral"
+      opacity={0.3}
+      hideOnMobile
+      className="-left-16 bottom-10 h-[18rem] w-[18rem]"
+    />
+
+    <div class="section-shell relative z-10">
+      <div class="mx-auto max-w-6xl">
+        <a
+          href="/gallery/"
+          class="inline-flex items-center gap-2 font-extrabold text-purple-deep transition-colors hover:text-purple"
+        >
+          ← Back to Gallery
+        </a>
+
+        <div class="mt-8">
+          <p
+            class="text-sm font-extrabold uppercase tracking-[0.18em] text-purple-deep"
+          >
+            Collection
+          </p>
+
+          <h1
+            class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl"
+          >
+            {title}
+          </h1>
+
+          <p class="mt-5 max-w-2xl prose-ink text-base sm:text-lg">
+            {description}
+          </p>
+
+          <p
+            class="mt-3 text-sm font-extrabold uppercase tracking-[0.12em] text-ink/60"
+          >
+            {images.length} photos
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            images.map((image: string, index: number) => (
+              <figure
+                class="group overflow-hidden rounded-[2rem] bg-white shadow-soft"
+              >
+                <img
+                  src={image}
+                  alt={`${title} photo ${index + 1}`}
+                  class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
