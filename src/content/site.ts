@@ -254,11 +254,8 @@ export const site = {
 
         paragraphs: [
           'On June 6th, The Amigos Project joined over 1,000 educators, school leaders, and education innovators at the very first Netherlands Festival of Education in The Hague. For a project built on the belief that connection changes everything, being in a room full of people who share that belief felt exactly right.',
-
           'Throughout the day we spoke with teachers, coordinators, and school directors who were genuinely curious about what it looks like when a 10-year-old in the Netherlands builds a friendship with a peer in Uganda. We heard questions that challenged us, ideas that inspired us, and stories that reminded us exactly why we started Amigos in the first place.',
-
           'We brought our flyers, our story, and our energy – and left with new contacts, new perspectives, and a growing sense that the moment for intercultural education in Dutch schools is now.',
-
           "If we spoke at the festival and you'd like to continue the conversation, we'd love to hear from you. And if you missed us – we're not going anywhere.",
         ],
 
@@ -278,8 +275,53 @@ export const site = {
 
   gallery: {
     title: 'Gallery',
-    underConstructionTitle: 'Under Construction',
-    body: 'We are putting together a collection of moments from our programs. Check back soon!',
+    intro: 'Explore moments from our events, meetings, and activities.',
+
+    collections: [
+      {
+        slug: 'festival-of-education',
+        title: 'Festival of Education',
+        cover: '/images/festival-of-education/festival1.jpeg',
+        description: 'Moments from the Netherlands Festival of Education.',
+        images: [
+          '/images/festival-of-education/festival1.jpeg',
+          '/images/festival-of-education/festival2.jpeg',
+          '/images/festival-of-education/festival3.jpeg',
+          '/images/festival-of-education/festival4.jpeg',
+          '/images/festival-of-education/festival5.jpeg',
+          '/images/festival-of-education/festival6.jpeg',
+          '/images/festival-of-education/festival7.jpeg',
+          '/images/festival-of-education/festival8.jpeg',
+          '/images/festival-of-education/festival9.jpeg',
+          '/images/festival-of-education/festival10.jpeg',
+        ],
+      },
+      {
+        slug: 'meetings',
+        title: 'Meetings',
+        cover: '/images/meetings/meetings7.jpeg',
+        description: 'Moments from Amigos Project meetings and team sessions.',
+        images: [
+          '/images/meetings/meetings1.jpeg',
+          '/images/meetings/meetings2.jpeg',
+          '/images/meetings/meetings3.jpeg',
+          '/images/meetings/meetings4.jpeg',
+          '/images/meetings/meetings5.jpeg',
+          '/images/meetings/meetings6.jpeg',
+          '/images/meetings/meetings7.jpeg',
+          '/images/meetings/meetings8.jpeg',
+          '/images/meetings/meetings9.jpeg',
+          '/images/meetings/meetings10.jpeg',
+          '/images/meetings/meetings11.jpeg',
+          '/images/meetings/meetings12.jpeg',
+          '/images/meetings/meetings13.jpeg',
+          '/images/meetings/meetings14.jpeg',
+          '/images/meetings/meetings15.jpeg',
+          '/images/meetings/meetings16.jpeg',
+          '/images/meetings/meetings17.jpeg',
+        ],
+      },
+    ],
   },
 
   footer: {
