@@ -1,26 +1,14 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import Blob from "~/components/Blob.astro";
+import { site } from "~/content/site";
 
-const collections = [
-  {
-    title: "Festival of Education",
-    href: "/gallery/festival-of-education/",
-    cover: "/images/festival-of-education/festival1.jpeg",
-    count: 10,
-  },
-  {
-    title: "Meetings",
-    href: "/gallery/meetings/",
-    cover: "/images/meetings/meetings7.jpeg",
-    count: 17,
-  },
-];
+const { gallery } = site;
 ---
 
 <BaseLayout
-  title="Gallery"
-  description="Explore moments from The Amigos Project."
+  title={gallery.title}
+  description={gallery.intro}
 >
   <section class="relative overflow-x-clip py-20 sm:py-28">
     <Blob
@@ -60,22 +48,20 @@ const collections = [
           Our moments
         </p>
 
-        <h1
-          class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl"
-        >
-          Gallery
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {gallery.title}
         </h1>
 
         <p class="mt-6 prose-ink text-base sm:text-lg">
-          Explore moments from our events, meetings, and activities.
+          {gallery.intro}
         </p>
       </div>
 
       <div class="mt-12 grid gap-8 md:grid-cols-2 sm:mt-16">
         {
-          collections.map((collection) => (
+          gallery.collections.map((collection) => (
             <a
-              href={collection.href}
+              href={`/gallery/${collection.slug}/`}
               class="group overflow-hidden rounded-[2rem] bg-white/75 shadow-soft backdrop-blur transition duration-300 hover:-translate-y-1"
             >
               <div class="overflow-hidden">
@@ -92,7 +78,7 @@ const collections = [
                 <p
                   class="text-sm font-extrabold uppercase tracking-[0.15em] text-purple-deep"
                 >
-                  {collection.count} photos
+                  {collection.images.length} photos
                 </p>
 
                 <h2
