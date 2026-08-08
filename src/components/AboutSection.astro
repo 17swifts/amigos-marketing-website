@@ -87,18 +87,23 @@ const { about } = site;
           />
         </div>
 
-        <div class="space-y-8">
+   <div class="space-y-8">
+  {
+    about.foundingStory.stories.map((story) => (
+      <div class="rounded-3xl bg-white/70 p-6 shadow-soft backdrop-blur sm:p-8">
+        <div class="space-y-5">
           {
-            about.foundingStory.stories.map((story) => (
-              <div class="rounded-3xl bg-white/70 p-6 shadow-soft backdrop-blur sm:p-8">
-                <h4 class="text-xl font-extrabold text-purple-deep">
-                  {story.name}
-                </h4>
-                <p class="mt-3 prose-ink text-base">{story.text}</p>
-              </div>
+            story.paragraphs.map((paragraph) => (
+              <p class="prose-ink text-base leading-relaxed">
+                {paragraph}
+              </p>
             ))
           }
         </div>
+      </div>
+    ))
+  }
+</div>
       </div>
     </div>
   </div>

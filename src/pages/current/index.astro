@@ -1,0 +1,58 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Blob from "~/components/Blob.astro";
+import { site } from "~/content/site";
+
+const { current } = site;
+---
+
+<BaseLayout
+  title="Current"
+  description={current.intro}
+>
+  <section class="relative overflow-x-clip py-16 sm:py-24">
+    <Blob
+      shape="a"
+      color="purpleSoft"
+      opacity={0.5}
+      className="-right-16 -top-10 h-[18rem] w-[18rem]"
+    />
+
+    <div class="section-shell relative z-10">
+      <div class="mx-auto max-w-4xl">
+        <p
+          class="text-sm font-extrabold uppercase tracking-[0.2em] text-purple-deep"
+        >
+          Stay up to date
+        </p>
+
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {current.title}
+        </h1>
+
+        <p class="mt-6 max-w-2xl prose-ink text-base sm:text-lg">
+          {current.intro}
+        </p>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {
+            current.categories.map((category) => (
+              <a
+                href={category.href}
+                class="rounded-3xl bg-white/70 p-8 shadow-soft backdrop-blur transition hover:-translate-y-1 hover:bg-white"
+              >
+                <h2 class="text-2xl font-extrabold text-purple-deep">
+                  {category.label}
+                </h2>
+
+                <p class="mt-3 font-bold">
+                  Explore →
+                </p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
